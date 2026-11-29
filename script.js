@@ -1,6 +1,12 @@
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.nav-links');
 
+// The logo is stored in the repository root, not in an assets/ directory.
+// Resolve it relative to the page so it works on GitHub Pages project URLs too.
+document.querySelectorAll('.brand-logo').forEach(image => {
+  image.src = new URL('karprex-logo.png', document.baseURI).href;
+});
+
 menuButton.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
   menuButton.setAttribute('aria-expanded', String(!isOpen));
