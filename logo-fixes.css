@@ -1,0 +1,60 @@
+/* Keep both header and footer logos aligned and prevent layout shifts while the image loads. */
+.site-header .brand {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  line-height: 0;
+}
+
+.site-header .brand-logo {
+  display: block;
+  width: clamp(170px, 18vw, 230px);
+  height: 58px;
+  max-height: 58px;
+  object-fit: contain;
+  object-position: left center;
+  transform: none;
+  animation: none;
+  transition: transform 220ms ease;
+}
+
+.site-footer .footer-brand {
+  display: flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.site-footer .footer-brand .brand-logo {
+  display: block;
+  width: min(190px, 42vw);
+  height: 54px;
+  max-height: 54px;
+  object-fit: contain;
+  object-position: left center;
+  transform: none;
+  animation: none;
+  transition: transform 220ms ease;
+}
+
+.site-header .brand:hover .brand-logo,
+.site-footer .footer-brand:hover .brand-logo {
+  transform: scale(1.03);
+}
+
+@media (max-width: 700px) {
+  .site-header .brand-logo {
+    width: min(200px, 54vw);
+    height: 52px;
+    max-height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header .brand-logo,
+  .site-footer .footer-brand .brand-logo {
+    animation: none !important;
+    transition: none !important;
+  }
+}

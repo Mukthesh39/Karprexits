@@ -1,3 +1,13 @@
+const logoFixes = document.createElement('link');
+logoFixes.rel = 'stylesheet';
+logoFixes.href = new URL('logo-fixes.css', document.baseURI).href;
+document.head.append(logoFixes);
+
+// The logo asset lives in the repository root (not in an assets/ folder).
+document.querySelectorAll('.brand-logo').forEach(image => {
+  image.src = new URL('karprex-logo.png', document.baseURI).href;
+});
+
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.nav-links');
 
@@ -85,7 +95,6 @@ if (approach && processSteps.length) {
     }, { threshold: [0.25, 0.5, 0.75], rootMargin: '-20% 0px -20% 0px' });
     processSteps.forEach(step => stepObserver.observe(step));
   }
-
 }
 
 const quickContact = document.querySelector('.quick-contact');
